@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Apple Style</title>
+    <style>
+        /* 全体の初期化とモダンなフォント設定 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #000000;
+            color: #f5f5f7;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        a {
+            color: #2997ff;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+        a:hover {
+            opacity: 0.8;
+        }
+
+        /* Apple風 半透明のグローバルナビゲーション */
+        header {
+            background-color: rgba(22, 22, 23, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 9999;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .nav-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 22px;
+            height: 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+        nav ul li a {
+            color: #cccccc;
+            font-size: 0.75rem;
+            letter-spacing: -0.01em;
+        }
+        nav ul li a:hover {
+            color: #ffffff;
+        }
+
+        /* メインの巨大なヒーローセクション */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at center, #1c1c1e 0%, #000000 100%);
+        }
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            background: linear-gradient(90deg, #ffffff 0%, #a1a1a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .hero .subtitle {
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: #86868b;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        .cta-link {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #2997ff;
+        }
+        .cta-link::after {
+            content: " >";
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+
+        /* コンテンツ共通スタイル */
+        .section-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 120px 22px;
+        }
+        section h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        /* About: 大胆なタイポグラフィのレイアウト */
+        .about-content {
+            background-color: #111112;
+            border-radius: 28px;
+            padding: 60px;
+            border: 1px solid #222;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .about-content p {
+            font-size: 1.4rem;
+            color: #86868b;
+            line-height: 1.8;
+        }
+        .about-content p strong {
+            color: #ffffff;
+        }
+
+        /* Feature Section (写真とテキストが融合したセクション) */
+        .feature-section {
+            background-color: #111112;
+            border-radius: 28px;
+            border: 1px solid #222;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+        .feature-content {
+            padding: 60px;
+        }
+        .feature-section h3 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+        .feature-section p {
+            font-size: 1.1rem;
+            color: #86868b;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+        .feature-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 0 60px 60px 60px;
+        }
+        .feature-image-wrapper {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .feature-images img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        /* アスペクト比の設定 */
+        .feature-images .vertical-img { aspect-ratio: 3 / 4; }
+        .feature-images .horizontal-img { aspect-ratio: 4 / 3; }
+        .feature-images .live-img { aspect-ratio: 16 / 9; }
+        .feature-images .perfume-img { aspect-ratio: 4 / 3; }
+
+        /* 強調テキスト用のカラー */
+        .highlight-blue { color: #2997ff; }
+        .highlight-orange { color: #ff9f0a; }
+
+        /* Contact セクション */
+        .contact-box {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .contact-box p {
+            font-size: 1.4rem;
+            color: #86868b;
+            margin-bottom: 30px;
+        }
+        .btn-connect {
+            display: inline-block;
+            background-color: #0071e3;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 980px;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        .btn-connect:hover {
+            background-color: #0077ed;
+            opacity: 1;
+        }
+
+        /* フッター */
+        footer {
+            background-color: #161617;
+            color: #86868b;
+            padding: 40px 22px;
+            font-size: 0.75rem;
+            border-top: 1px solid #333336;
+        }
+        .footer-content {
+            max-width: 1024px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* レスポンシブ (スマホ対応) */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .hero .subtitle { font-size: 1.2rem; }
+            section h2 { font-size: 2.2rem; }
+            .about-content { padding: 30px; }
+            .about-content p { font-size: 1.1rem; }
+            .feature-content { padding: 30px; }
+            .feature-section h3 { font-size: 1.6rem; }
+            .feature-images { padding: 0 30px 30px 30px; grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ナビゲーションバー -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Design Studio</div>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#soundvibe">Sound & Vibe</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <main>
+        <div class="hero">
+            <h1>Hello, I'm You.</h1>
+            <p class="subtitle">衝動を、鳴らせ。感性を、震わせろ。</p>
+            <a href="#about" class="cta-link">その熱狂に、ダイブする</a>
+        </div>
+
+        <!-- About セクション -->
+        <section id="about">
+            <div class="section-container">
+                <h2>その人物、圧倒的。</h2>
+                <div class="about-content">
+                    <p>
+                        <strong>静寂を破る、2つの旋律。</strong><br><br>
+                        私の世界の中心には、常に熱い音楽が流れています。ギターとピアノという異なるインターフェースを操り、みずから音を奏でること。そして、五感のすべてを震わせる「ライブ」という空間を肌で体感すること。それが、私のクリエイティブの原動力です。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sound & Vibe セクション -->
+        <section id="soundvibe">
+            <div class="section-container">
+                <h2>コアとなる、プレイリスト。</h2>
+
+                <!-- SUPER BEAVER セクション -->
+                <div class="feature-section">
+                    <div class="feature-content">
+                        <h3>Sound of Tokyo.</h3>
+                        <p>
+                            心の奥底を揺さぶる <span class="highlight-orange"><strong>SUPER BEAVER</strong></span> の泥臭くもまっすぐな言葉。都会の孤独を包み込む「東京」の旋律。アリーナの最後列まで容赦なく届く音の塊は、明日を生きる約束そのものです。その圧倒的なスケールと熱狂を体感してください。
+                        </p>
+                    </div>
+                    <div class="feature-images">
+                        <!-- 日本武道館の外観 (縦長) -->
+                        <div class="feature-image-wrapper vertical-img">
+                            <img src="image_9.jpg" alt="SUPER BEAVER Budokan Entrance">
+                        </div>
+                        <!-- ライブの熱気 (横長) -->
+                        <div class="feature-image-wrapper live-img">
+                            <img src="image_8.jpg" alt="SUPER BEAVER Live Vibe">
+                        </div>
+                        <!-- 追加：アリーナ全景俯瞰 (横長) -->
+                        <div class="feature-image-wrapper horizontal-img">
+                            <img src="IMG_9219.jpg" alt="SUPER BEAVER Arena View">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 緑黄色社会 セクション -->
+                <div class="feature-section">
+                    <div class="feature-content">
+                        <h3>Colors of Pop.</h3>
+                        <p>
+                            鮮やかに日常を彩る <span class="highlight-blue"><strong>緑黄色社会</strong></span> の圧倒的なポップセンス。美しく重なり合う音の輪を描く「Each Ring」の世界。大迫力のライティングと色とりどりの風船が飛び交い、アリーナ全体が最高の笑顔で満たされるその瞬間をここに再現。
+                        </p>
+                    </div>
+                    <div class="feature-images">
+                        <!-- 提灯のライブステージ (横長) -->
+                        <div class="feature-image-wrapper live-img">
+                            <img src="image_10.jpg" alt="Ryokuoushoku Shakai Live Stage">
+                        </div>
+                        <!-- 追加：紫のドーム天井ライティング (縦長) -->
+                        <div class="feature-image-wrapper vertical-img">
+                            <img src="IMG_9218.jpg" alt="Ryokuoushoku Shakai Purple Laser Arena">
+                        </div>
+                        <!-- 追加：アリーナバルーン演出全景 (横長) -->
+                        <div class="feature-image-wrapper horizontal-img">
+                            <img src="IMG_9217.jpg" alt="Ryokuoushoku Shakai Green Balloon Arena">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scent & Aesthetic（香水） セクション -->
+                <div class="feature-section">
+                    <div class="feature-content">
+                        <h3>Scent & Aesthetic.</h3>
+                        <p>
+                            目に見えない、しかし確実に空間の質を塗り替える「香り」の力。厳選された調香が並ぶフレグランスキャビンのように、美学を詰め込んだミニマルなボトルシップ。それは、慌ただしい日常にそっとレイヤーを重ねる、静かなるイノベーションです。
+                        </p>
+                    </div>
+                    <div class="feature-images">
+                        <div class="feature-image-wrapper perfume-img">
+                            <img src="0ced7922.jpg" alt="Fragrance Cabinet Close-up">
+                        </div>
+                        <div class="feature-image-wrapper perfume-img">
+                            <img src="68b7e8c4.jpg" alt="Fragrance Shelf Detail">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact セクション -->
+        <section id="contact">
+            <div class="section-container">
+                <h2>コンタクトも、美しく。</h2>
+                <div class="contact-box">
+                    <p>新しいプロジェクトの相談や、ただ好きな音楽、お笑い、そして至高の香りについて語り合いたい方も、こちらから。</p>
+                    <a href="mailto:example@email.com" class="btn-connect">メールで繋がる</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer>
+        <div class="footer-content">
+            <p>Copyright &copy; 2026 Design Studio. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
